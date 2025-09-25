@@ -9,4 +9,3 @@ As a passionate guitar player, I love to visit and try out the new guitars in my
 - As a user, I want to be able to mark an instrument as "discounted" in my store
 - As a user, I want to be able to remove (sell) an instrument from my store
 - As a user, I want to be able to see the name of the sold and available instruments in my store
- 
