@@ -57,8 +57,17 @@ public class Instrument {
      /*
      * EFFECTS: returns a string containing all the details of the instrument
      */
-    @override String toString() {
+    @Override 
+    public String toString() {
         // TODO: Implement toString
         return null;
     }
+
+    /*
+     * EFFECTS: returns true if the other Instrument has the same name and type
+     */
+    @Override
+    public boolean equals(Object obj) {
+        // TODO: Implement equals
+        return false;
 }
