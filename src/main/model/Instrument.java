@@ -13,35 +13,39 @@ public class Instrument {
      * default status values
      */
     public Instrument(String name, String type, double price) {
-        // TODO: Implement constructor
+        this.name = name;
+        this.type = type;
+        this.price = price;
+        this.isDiscounted = false;
+        this.isSold = false;
     }
 
     public String getName() {
-        return null; //stub
+        return name; 
     }
 
     public String getType() {
-        return null; //stub
+        return type;
     }
 
     public double getPrice() {
-        return 0.0; //stub
+        return price;
     }
 
     public boolean isDiscounted() {
-        return false; //stub
+        return isDiscounted;
     }
 
     public boolean isSold() {
-        return false; //stub
+        return isSold;
     }
 
     public void setDiscounted(boolean discounted) {
-        // TODO: Implement setter
+        isDiscounted = discounted;
     }
 
     public void setSold(boolean sold) {
-        // TODO: Implement setter
+        isSold = sold;
     }
 
     /*
@@ -51,7 +55,11 @@ public class Instrument {
      * true
      */
     public void applyDiscount(double discountPercentage) {
-        // TODO: Implement discount application
+        if (discountPercentage > 0 && discountPercentage <= 100 && !isSold()) {
+            double discountAmount = price * (discountPercentage / 100);
+            price -= discountAmount;
+            isDiscounted = true;
+        }
     }
 
      /*
@@ -59,8 +67,10 @@ public class Instrument {
      */
     @Override 
     public String toString() {
-        // TODO: Implement toString
-        return null;
+        String status = isSold() ? "SOLD" : "Available";
+        String discount = isDiscounted() ? " (DISCOUNTED)" : "";
+        return String.format("%s - %s - $%.2f - %s%s", name, type, price, status,
+        discount);
     }
 
     /*
@@ -68,6 +78,9 @@ public class Instrument {
      */
     @Override
     public boolean equals(Object obj) {
-        // TODO: Implement equals
-        return false;
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Instrument that = (Instrument) obj;
+        return name.equals(that.name) && type.equals(that.type);
+    }
 }

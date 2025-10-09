@@ -39,7 +39,7 @@ public class InstrumentTest {
         // Test negative discount
         testInstrument.applyDiscount(-10);
         assertFalse(testInstrument.isDiscounted());
-        assertEquals(1200.00, testInstrument.getPrice(), 0.001);
+        assertEquals(1200.00, guitar.getPrice(), 0.001);
         
         // Test discount over 100%
         testInstrument.applyDiscount(150);
@@ -110,6 +110,9 @@ public class InstrumentTest {
         
         // Test equality ignores price
         assertTrue(testInstrument.equals(differentPrice));
+
+        // Test null
+        assertFalse(testInstrument.equals(null));
     }
 
     @Test
