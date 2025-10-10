@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 // A musical instrument store that manages collections of available 
@@ -12,7 +13,8 @@ public class Store {
      * EFFECTS: creates a new Store with empty instrument lists
      */
     public Store() {
-        // TODO: Implement constructor
+        instruments = new ArrayList<Instrument>();
+        soldInstruments = new ArrayList<Instrument>();
     }
 
     /*
@@ -21,7 +23,24 @@ public class Store {
      * EFFECTS: adds the instrument to the available instruments list if not already present
      */
     public void addInstrument(Instrument instrument) {
-        // TODO: Implement add instrument
+        if (instrument == null) {
+            return;
+        }
+        if (instrument.isSold()) {
+            return;
+        }
+        
+        boolean alreadyExists = false;
+        for (Instrument existingInstrument : instruments) {
+            if (existingInstrument.equals(instrument)) {
+                alreadyExists = true;
+                break;
+            }
+        }
+        
+        if (!alreadyExists) {
+            instruments.add(instrument);
+        }
     }
 
     /*
@@ -30,8 +49,31 @@ public class Store {
      * EFFECTS removes instrument from available list and adds to sold list if found
      */
     public boolean removeInstrument(String instrumentName) {
-        // TODO: Implement remove instrument
-        return false;
+        if (instrumentName == null) {
+            return false;
+        }
+        if (instrumentName.isEmpty()) {
+            return false;
+        }
+        
+        Instrument instrumentToRemove = null;
+        for (Instrument instrument : instruments) {
+            if (instrument.getName().equalsIgnoreCase(instrumentName)) {
+                if (!instrument.isSold()) {
+                    instrumentToRemove = instrument;
+                    break;
+                }
+            }
+        }
+        
+        if (instrumentToRemove != null) {
+            instruments.remove(instrumentToRemove);
+            instrumentToRemove.setSold(true);
+            soldInstruments.add(instrumentToRemove);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /*
@@ -40,7 +82,24 @@ public class Store {
      * EFFECTS: applies discount to the instrument if found and not sold
      */
     public boolean applyDiscount(String instrumentName, double discountPercentage) {
-        // TODO: Implement apply discount
+        if (instrumentName == null) {
+            return false;
+        }
+        if (instrumentName.isEmpty()) {
+            return false;
+        }
+        if (discountPercentage <= 0) {
+            return false;
+        }
+        
+        for (Instrument instrument : instruments) {
+            if (instrument.getName().equalsIgnoreCase(instrumentName)) {
+                if (!instrument.isSold()) {
+                    instrument.applyDiscount(discountPercentage);
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
@@ -48,24 +107,38 @@ public class Store {
      * EFFECTS: returns a list of all instruments that are not sold
      */
     public List<Instrument> getAvailableInstruments() {
-        // TODO: Implement get available instruments
-        return null;
+        List<Instrument> availableInstruments = new ArrayList<Instrument>();
+        for (Instrument instrument : instruments) {
+            if (!instrument.isSold()) {
+                availableInstruments.add(instrument);
+            }
+        }
+        return availableInstruments;
     }
 
     /*
      * EFFECTS: returns a list of all sold instruments
      */
     public List<Instrument> getSoldInstruments() {
-        // TODO: Implement get sold instruments
-        return null;
+       List<Instrument> soldInstrumentsCopy = new ArrayList<Instrument>();
+        for (Instrument instrument : soldInstruments) {
+            soldInstrumentsCopy.add(instrument);
+        }
+        return soldInstrumentsCopy;
     }
 
     /*
      * EFFECTS: returns a combined list of all instruments
      */
     public List<Instrument> getAllInstruments() {
-        // TODO: Implement get all instruments
-        return null;
+         List<Instrument> allInstruments = new ArrayList<Instrument>();
+        for (Instrument instrument : instruments) {
+            allInstruments.add(instrument);
+        }
+        for (Instrument instrument : soldInstruments) {
+            allInstruments.add(instrument);
+        }
+        return allInstruments;
     }
 
     /*
@@ -73,7 +146,17 @@ public class Store {
      * EFFECTS: returns the instrument if found, null otherwise
      */
     public Instrument findInstrument(String instrumentName) {
-        // TODO: Implement find instrument
+        if (instrumentName == null) {
+            return null;
+        }
+        
+        for (Instrument instrument : instruments) {
+            if (instrument.getName().equalsIgnoreCase(instrumentName)) {
+                if (!instrument.isSold()) {
+                    return instrument;
+                }
+            }
+        }
         return null;
     }
 
@@ -81,15 +164,19 @@ public class Store {
      * EFFECTS: returns the number of available instruments
      */
     public int getAvailableInstrumentCount() {
-        // TODO: Implement get available count
-        return 0;
+        int count = 0;
+        for (Instrument instrument : instruments) {
+            if (!instrument.isSold()) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
      * EFFECTS: returns the number of sold instruments
      */
     public int getSoldInstrumentCount() {
-        // TODO: Implement get sold count
-        return 0;
+         return soldInstruments.size();
     }
 }
