@@ -9,7 +9,7 @@ public class Instrument {
     private boolean isSold; //check if the instrument is sold
 
     /*
-     * EFFECTS: Creates a new Instrument with given name, price, and
+     * EFFECTS: creates a new Instrument with given name, price, and
      * default status values
      */
     public Instrument(String name, String type, double price) {
