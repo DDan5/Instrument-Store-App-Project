@@ -75,7 +75,7 @@ public class InstrumentTest {
     @Test
     public void testToString() {
         String result = testInstrument.toString();
-        assertTrue(result.contains("Fender Stratocaster"));
+        assertTrue(result.contains("Fender CD"));
         assertTrue(result.contains("Guitar"));
         assertTrue(result.contains("1200.00"));
         assertTrue(result.contains("Available"));
