@@ -46,7 +46,7 @@ public class InstrumentTest {
         assertEquals(1200.00, testInstrument.getPrice(), 0.001);
     }
 
-        @Test
+    @Test
     public void testApplyDiscountToSoldInstrument() {
         testInstrument.setSold(true);
         testInstrument.applyDiscount(10);

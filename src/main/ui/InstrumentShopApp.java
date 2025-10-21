@@ -57,7 +57,7 @@ public class InstrumentShopApp {
      * EFFECTS: reads integer input and validates range
      */
     private int getMenuChoice() {
-         while (true) {
+        while (true) {
             if (input.hasNextInt()) {
                 int choice = input.nextInt();
                 input.nextLine(); 
@@ -169,7 +169,7 @@ public class InstrumentShopApp {
      * EFFECTS: prompts for instrument name and discount percentage, applies discount
      */
     private void handleApplyDiscount() {
-         System.out.println("\n--- Apply Discount ---");
+        System.out.println("\n--- Apply Discount ---");
         
         System.out.print("Enter instrument name: ");
         String name = input.nextLine();
@@ -231,7 +231,8 @@ public class InstrumentShopApp {
         if (success) {
             System.out.println("Successfully sold instrument: " + name);
         } else {
-            System.out.println("Error: Could not sell instrument '" + name + "'. Instrument not found or already sold.");
+            System.out.println("Error: Could not sell instrument '" 
+                    + name + "'. Instrument not found or already sold.");
         }
     }
 

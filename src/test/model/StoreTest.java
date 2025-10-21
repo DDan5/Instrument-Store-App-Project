@@ -20,7 +20,7 @@ public class StoreTest {
         drums = new Instrument("Pearl Export", "Drums", 800.00);
     }
 
-     @Test
+    @Test
     void testConstructor() {
         assertEquals(0, store.getAvailableInstrumentCount());
         assertEquals(0, store.getSoldInstrumentCount());

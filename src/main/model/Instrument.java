@@ -78,8 +78,12 @@ public class Instrument {
      */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true; 
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false; 
+        }
         Instrument that = (Instrument) obj;
         return name.equals(that.name) && type.equals(that.type);
     }

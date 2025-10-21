@@ -120,7 +120,7 @@ public class Store {
      * EFFECTS: returns a list of all sold instruments
      */
     public List<Instrument> getSoldInstruments() {
-       List<Instrument> soldInstrumentsCopy = new ArrayList<Instrument>();
+        List<Instrument> soldInstrumentsCopy = new ArrayList<Instrument>();
         for (Instrument instrument : soldInstruments) {
             soldInstrumentsCopy.add(instrument);
         }
@@ -131,7 +131,7 @@ public class Store {
      * EFFECTS: returns a combined list of all instruments
      */
     public List<Instrument> getAllInstruments() {
-         List<Instrument> allInstruments = new ArrayList<Instrument>();
+        List<Instrument> allInstruments = new ArrayList<Instrument>();
         for (Instrument instrument : instruments) {
             allInstruments.add(instrument);
         }
@@ -177,6 +177,6 @@ public class Store {
      * EFFECTS: returns the number of sold instruments
      */
     public int getSoldInstrumentCount() {
-         return soldInstruments.size();
+        return soldInstruments.size();
     }
 }
