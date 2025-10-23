@@ -65,8 +65,7 @@ public class Instrument {
 
      /*
      * EFFECTS: returns a string containing all the details of the instrument
-     */
-    @Override 
+     */ 
     public String toString() {
         String status = isSold() ? "SOLD" : "Available";
         String discount = isDiscounted() ? " (DISCOUNTED)" : "";
@@ -77,7 +76,6 @@ public class Instrument {
     /*
      * EFFECTS: returns true if the other Instrument has the same name and type
      */
-    @Override
     public boolean equals(Object obj) {
         if (this == obj) {
             return true; 
