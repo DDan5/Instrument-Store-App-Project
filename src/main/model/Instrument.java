@@ -11,6 +11,7 @@ public class Instrument {
     /*
      * EFFECTS: creates a new Instrument with given name, price, and
      * default status values
+     * MODIFIES: this
      */
     public Instrument(String name, String type, double price) {
         this.name = name;

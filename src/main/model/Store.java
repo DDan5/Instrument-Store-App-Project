@@ -11,6 +11,7 @@ public class Store {
 
     /*
      * EFFECTS: creates a new Store with empty instrument lists
+     * MODIFIES: this
      */
     public Store() {
         instruments = new ArrayList<Instrument>();
