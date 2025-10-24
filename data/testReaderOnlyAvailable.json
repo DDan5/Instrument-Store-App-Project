@@ -1,17 +1,17 @@
 {
-  "availableInstruments": [
-    {
-      "name": "Ibanez Bass",
-      "type": "Bass",
-      "price": 800.00,
-      "isDiscounted": true
-    },
-    {
-      "name": "Roland Keyboard",
-      "type": "Keyboard",
-      "price": 600.00,
-      "isDiscounted": false
-    }
-  ],
-  "soldInstruments": []
+    "availableInstruments": [
+        {
+            "name": "Ibanez Bass",
+            "type": "Bass",
+            "price": 800.00,
+            "isDiscounted": true
+        },
+        {
+            "name": "Roland Keyboard",
+            "type": "Keyboard",
+            "price": 600.00,
+            "isDiscounted": false
+        }
+    ],
+    "soldInstruments": []
 }
