@@ -1,0 +1,24 @@
+{
+  "availableInstruments": [
+    {
+      "name": "Fender CD",
+      "type": "Guitar",
+      "price": 1200.00,
+      "isDiscounted": true
+    },
+    {
+      "name": "Yamaha Piano",
+      "type": "Piano",
+      "price": 2500.00,
+      "isDiscounted": false
+    }
+  ],
+  "soldInstruments": [
+    {
+      "name": "Gibson Les Paul",
+      "type": "Guitar",
+      "price": 1800.00,
+      "isDiscounted": false
+    }
+  ]
+}

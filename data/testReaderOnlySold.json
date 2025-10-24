@@ -1,0 +1,17 @@
+{
+  "availableInstruments": [],
+  "soldInstruments": [
+    {
+      "name": "Martin Acoustic",
+      "type": "Guitar",
+      "price": 1500.00,
+      "isDiscounted": false
+    },
+    {
+      "name": "DW Drum Set",
+      "type": "Drums",
+      "price": 2200.00,
+      "isDiscounted": true
+    }
+  ]
+}
