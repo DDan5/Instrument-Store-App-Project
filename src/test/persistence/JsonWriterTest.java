@@ -45,9 +45,14 @@ class JsonWriterTest extends JsonTest {
     void testWriterGeneralStore() {
         try {
             Store store = new Store();
-            store.addInstrument(new Instrument("Fender Stratocaster", "Guitar", 1200.00));
-            store.addInstrument(new Instrument("Yamaha Piano", "Piano", 2500.00));
-            store.removeInstrument("Fender Stratocaster");
+            Instrument guitar = new Instrument("Fender CD", "Guitar", 1200.00);
+            Instrument piano = new Instrument("Yamaha Piano", "Piano", 2500.00);
+
+            store.addInstrument(guitar);
+            store.addInstrument(piano);
+
+            store.removeInstrument("Fender CD");
+            guitar.setSold(true);
 
             JsonWriter writer = new JsonWriter("./data/testWriterGeneralStore.json");
             writer.open();
@@ -63,7 +68,7 @@ class JsonWriterTest extends JsonTest {
             assertEquals(1, available.size());
             assertEquals(1, sold.size());
             checkInstrument("Yamaha Piano", "Piano", 2500.00, false, false, available.get(0));
-            checkInstrument("Fender Stratocaster", "Guitar", 1200.00, false, true, sold.get(0));
+            checkInstrument("Fender CD", "Guitar", 1200.00, false, true, sold.get(0));
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");

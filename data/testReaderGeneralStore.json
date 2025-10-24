@@ -1,7 +1,7 @@
 {
     "availableInstruments": [
         {
-            "name": "Fender CD",
+            "name": "Fender Stratocaster",
             "type": "Guitar",
             "price": 1200.00,
             "isDiscounted": true

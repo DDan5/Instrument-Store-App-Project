@@ -45,7 +45,7 @@ class JsonReaderTest extends JsonTest {
             assertEquals(2, store.getAvailableInstrumentCount());
             List<Instrument> availableInstruments = store.getAvailableInstruments();
             assertEquals(2, availableInstruments.size());
-            checkInstrument("Fender CD", "Guitar", 1200.00, true, false, availableInstruments.get(0));
+            checkInstrument("Fender Stratocaster", "Guitar", 1200.00, true, false, availableInstruments.get(0));
             checkInstrument("Yamaha Piano", "Piano", 2500.00, false, false, availableInstruments.get(1));
             
             // Check sold instruments

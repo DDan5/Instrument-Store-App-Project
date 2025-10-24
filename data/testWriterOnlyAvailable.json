@@ -1,0 +1,17 @@
+{
+    "availableInstruments": [
+        {
+            "isDiscounted": false,
+            "price": 1800,
+            "name": "Gibson Les Paul",
+            "type": "Guitar"
+        },
+        {
+            "isDiscounted": false,
+            "price": 1500,
+            "name": "Pearl Drum Set",
+            "type": "Drums"
+        }
+    ],
+    "soldInstruments": []
+}

@@ -55,12 +55,12 @@ public class JsonReader {
 
         for (Object json : availableInstruments) {
             JSONObject instrumentJson = (JSONObject) json;
-            addInstrument(store, instrumentJson, false);
+            addAvailableInstrument(store, instrumentJson);
         }
 
         for (Object json : soldInstruments) {
             JSONObject instrumentJson = (JSONObject) json;
-            addInstrument(store, instrumentJson, true);
+            addSoldInstrument(store, instrumentJson);
         }
 
         return store;
@@ -68,9 +68,9 @@ public class JsonReader {
 
     /*
      * MODIFIES: store
-     * EFFECTS: parses an instrument from JSON object and adds it to store
+     * EFFECTS: parses an available instrument from JSON object and adds it to store
      */
-    private void addInstrument(Store store, JSONObject jsonObject, boolean isSold) {
+    private void addAvailableInstrument(Store store, JSONObject jsonObject) {
         String name = jsonObject.getString("name");
         String type = jsonObject.getString("type");
         double price = jsonObject.getDouble("price");
@@ -78,14 +78,23 @@ public class JsonReader {
 
         Instrument instrument = new Instrument(name, type, price);
         instrument.setDiscounted(isDiscounted);
-        instrument.setSold(isSold);
+        store.addInstrument(instrument);
+    }
 
-        if (!isSold) {
-            store.addInstrument(instrument);
-        } else {
-            
-            store.addInstrument(instrument);
-            store.removeInstrument(name);
-        }
+    /*
+     * MODIFIES: store
+     * EFFECTS: parses a sold instrument from JSON object and adds it directly to
+     * sold instruments
+     */
+    private void addSoldInstrument(Store store, JSONObject jsonObject) {
+        String name = jsonObject.getString("name");
+        String type = jsonObject.getString("type");
+        double price = jsonObject.getDouble("price");
+        boolean isDiscounted = jsonObject.getBoolean("isDiscounted");
+
+        Instrument instrument = new Instrument(name, type, price);
+        instrument.setDiscounted(isDiscounted);
+        instrument.setSold(true);
+        store.addSoldInstrument(instrument);
     }
 }

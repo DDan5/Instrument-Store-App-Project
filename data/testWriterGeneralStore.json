@@ -1,0 +1,14 @@
+{
+    "availableInstruments": [{
+        "isDiscounted": false,
+        "price": 2500,
+        "name": "Yamaha Piano",
+        "type": "Piano"
+    }],
+    "soldInstruments": [{
+        "isDiscounted": false,
+        "price": 1200,
+        "name": "Fender CD",
+        "type": "Guitar"
+    }]
+}

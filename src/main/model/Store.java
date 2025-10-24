@@ -187,6 +187,16 @@ public class Store {
     }
 
     /*
+     * MODIFIES: this
+     * EFFECTS: adds a pre-sold instrument directly to the sold instruments list
+     * and marks the instrument as sold
+     */
+    public void addSoldInstrument(Instrument instrument) {
+        instrument.setSold(true);
+        soldInstruments.add(instrument);
+    }
+
+    /*
      * EFFECTS: returns things in this store as a JSON array
      */
     public JSONObject toJson() {

@@ -1,0 +1,17 @@
+{
+    "availableInstruments": [],
+    "soldInstruments": [
+        {
+            "isDiscounted": false,
+            "price": 5000,
+            "name": "Stradivarius Violin",
+            "type": "Violin"
+        },
+        {
+            "isDiscounted": false,
+            "price": 1200,
+            "name": "Yamaha Saxophone",
+            "type": "Saxophone"
+        }
+    ]
+}
