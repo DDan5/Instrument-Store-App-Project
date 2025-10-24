@@ -3,6 +3,9 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 // A musical instrument store that manages collections of available 
 // and sold instruments
 public class Store {
@@ -21,7 +24,8 @@ public class Store {
     /*
      * REQUIRES: instrument != null && !instrument.isSold()
      * MODIFIES: this
-     * EFFECTS: adds the instrument to the available instruments list if not already present
+     * EFFECTS: adds the instrument to the available instruments list if not already
+     * present
      */
     public void addInstrument(Instrument instrument) {
         if (instrument == null) {
@@ -30,7 +34,7 @@ public class Store {
         if (instrument.isSold()) {
             return;
         }
-        
+
         boolean alreadyExists = false;
         for (Instrument existingInstrument : instruments) {
             if (existingInstrument.equals(instrument)) {
@@ -38,7 +42,7 @@ public class Store {
                 break;
             }
         }
-        
+
         if (!alreadyExists) {
             instruments.add(instrument);
         }
@@ -56,7 +60,7 @@ public class Store {
         if (instrumentName.isEmpty()) {
             return false;
         }
-        
+
         Instrument instrumentToRemove = null;
         for (Instrument instrument : instruments) {
             if (instrument.getName().equalsIgnoreCase(instrumentName)) {
@@ -66,7 +70,7 @@ public class Store {
                 }
             }
         }
-        
+
         if (instrumentToRemove != null) {
             instruments.remove(instrumentToRemove);
             instrumentToRemove.setSold(true);
@@ -78,7 +82,8 @@ public class Store {
     }
 
     /*
-     * REQUIRES: instrumentName != null && !instrumentName.isEmpty() && discountPercentage > 0
+     * REQUIRES: instrumentName != null && !instrumentName.isEmpty() &&
+     * discountPercentage > 0
      * MODIFIES: this
      * EFFECTS: applies discount to the instrument if found and not sold
      */
@@ -92,7 +97,7 @@ public class Store {
         if (discountPercentage <= 0) {
             return false;
         }
-        
+
         for (Instrument instrument : instruments) {
             if (instrument.getName().equalsIgnoreCase(instrumentName)) {
                 if (!instrument.isSold()) {
@@ -150,7 +155,7 @@ public class Store {
         if (instrumentName == null) {
             return null;
         }
-        
+
         for (Instrument instrument : instruments) {
             if (instrument.getName().equalsIgnoreCase(instrumentName)) {
                 if (!instrument.isSold()) {
@@ -179,5 +184,38 @@ public class Store {
      */
     public int getSoldInstrumentCount() {
         return soldInstruments.size();
+    }
+
+    /*
+     * EFFECTS: returns things in this store as a JSON array
+     */
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        JSONArray availableArray = new JSONArray();
+        JSONArray soldArray = new JSONArray();
+
+        for (Instrument instrument : instruments) {
+            if (!instrument.isSold()) {
+                availableArray.put(instrumentToJson(instrument));
+            }
+        }
+
+        for (Instrument instrument : soldInstruments) {
+            soldArray.put(instrumentToJson(instrument));
+        }
+
+        json.put("availableInstruments", availableArray);
+        json.put("soldInstruments", soldArray);
+        return json;
+    }
+
+    // Helper method for Store class
+    private JSONObject instrumentToJson(Instrument instrument) {
+        JSONObject json = new JSONObject();
+        json.put("name", instrument.getName());
+        json.put("type", instrument.getType());
+        json.put("price", instrument.getPrice());
+        json.put("isDiscounted", instrument.isDiscounted());
+        return json;
     }
 }
