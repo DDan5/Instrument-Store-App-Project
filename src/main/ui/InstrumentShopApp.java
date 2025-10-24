@@ -2,27 +2,35 @@ package ui;
 
 import model.Instrument;
 import model.Store;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import java.util.Scanner;
-
 
 //Console-based user interface for the Musical Instrument Store application.
 
 public class InstrumentShopApp {
     private Store store;
     private Scanner input;
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
+    private static final String DATA_FILE = "./data/instrumentStore.json";
 
     /*
-     * EFFECTS: creates a new store instance and initializes the scanner
+     * EFFECTS: creates a new store instance, initializes the scanner and persistence objects
      */
     public InstrumentShopApp() {
         store = new Store();
         input = new Scanner(System.in);
+        jsonReader = new JsonReader(DATA_FILE);
+        jsonWriter = new JsonWriter(DATA_FILE);
     }
 
     /*
-     * EFFECTS displays menu and processes user input until exit is chosen
+     * EFFECTS: displays menu and processes user input until exit is chosen
      */
     public void run() {
         System.out.println("=== Welcome to the Musical Instrument Store ===");
@@ -49,8 +57,10 @@ public class InstrumentShopApp {
         System.out.println("4. Sell an instrument");
         System.out.println("5. View sold instruments");
         System.out.println("6. View store statistics");
+        System.out.println("7. Load store from file");
+        System.out.println("8. Save store to file");
         System.out.println("0. Exit");
-        System.out.print("Please enter your choice (0-6): ");
+        System.out.print("Please enter your choice (0-8): ");
     }
 
     /*
@@ -61,16 +71,20 @@ public class InstrumentShopApp {
             if (input.hasNextInt()) {
                 int choice = input.nextInt();
                 input.nextLine(); 
-                return choice;
+                if (choice >= 0 && choice <= 8) {
+                    return choice;
+                } else {
+                    System.out.print("Invalid choice. Please enter a number between 0 and 8: ");
+                }
             } else {
-                System.out.print("Invalid input. Please enter a number (0-6): ");
+                System.out.print("Invalid input. Please enter a number (0-8): ");
                 input.next(); 
             }
         }
     }
 
     /*
-     * REQUIRES: choice between 0-6
+     * REQUIRES: choice between 0-8
      * EFFECTS: calls appropriate handler method based on choice
      */
     private boolean processMenuChoice(int choice) {
@@ -86,12 +100,64 @@ public class InstrumentShopApp {
             handleViewSoldInstruments();
         } else if (choice == 6) {
             handleViewStatistics();
+        } else if (choice == 7) {
+            handleLoadStore();
+        } else if (choice == 8) {
+            handleSaveStore();
         } else if (choice == 0) {
             return false;
         } else {
-            System.out.println("Invalid choice. Please select a number between 0 and 6.");
+            System.out.println("Invalid choice. Please select a number between 0 and 8.");
         }
         return true;
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: loads store data from file if user chooses to do so
+     */
+    private void handleLoadStore() {
+        System.out.println("\n--- Load Store from File ---");
+        System.out.println("Warning: This will replace your current store data.");
+        System.out.print("Are you sure you want to load from file? (y/n): ");
+        
+        String confirmation = input.nextLine().trim().toLowerCase();
+        if (confirmation.equals("y") || confirmation.equals("yes")) {
+            try {
+                Store loadedStore = jsonReader.read();
+                store = loadedStore;
+                System.out.println("Successfully loaded store data from " + DATA_FILE);
+            } catch (IOException e) {
+                System.out.println("Unable to load from file: " + DATA_FILE);
+                System.out.println("Error: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Load operation cancelled.");
+        }
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: saves store data to file if user chooses to do so
+     */
+    private void handleSaveStore() {
+        System.out.println("\n--- Save Store to File ---");
+        System.out.print("Are you sure you want to save to file? (y/n): ");
+        
+        String confirmation = input.nextLine().trim().toLowerCase();
+        if (confirmation.equals("y") || confirmation.equals("yes")) {
+            try {
+                jsonWriter.open();
+                jsonWriter.write(store);
+                jsonWriter.close();
+                System.out.println("Successfully saved store data to " + DATA_FILE);
+            } catch (FileNotFoundException e) {
+                System.out.println("Unable to save to file: " + DATA_FILE);
+                System.out.println("Error: " + e.getMessage());
+            }
+        } else {
+            System.out.println("Save operation cancelled.");
+        }
     }
 
     /*
