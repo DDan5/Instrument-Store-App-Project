@@ -1,8 +1,15 @@
 package ui;
 
+import javax.swing.SwingUtilities;
+
 public class Main {
     public static void main(String[] args) {
-        InstrumentShopApp app = new InstrumentShopApp();
-        app.run();
+        SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+                InstrumentStoreGUI gui = new InstrumentStoreGUI();
+                gui.display();
+            }
+        });
     }
 }

@@ -1,0 +1,9 @@
+{
+    "availableInstruments": [{
+        "isDiscounted": false,
+        "price": 10,
+        "name": "d",
+        "type": "d1"
+    }],
+    "soldInstruments": []
+}
