@@ -1,13 +1,12 @@
 package ui;
 
-import model.Store;
-import persistence.JsonReader;
-import persistence.JsonWriter;
-
-import javax.swing.*;
 import java.awt.*;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import javax.swing.*;
+import model.Store;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // A panel for file operations (save/load store data)
 
@@ -101,6 +100,9 @@ public class FileOperationsPanel extends JPanel {
         store.getSoldInstruments().clear();
         for (var instrument : loadedStore.getAvailableInstruments()) {
             store.addInstrument(instrument);
+        }
+        for (var instrument : loadedStore.getSoldInstruments()) {
+            store.addSoldInstrument(instrument);
         }
         showSuccess(resultLabel, "Successfully loaded store from " + DATA_FILE);
     }
