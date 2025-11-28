@@ -5,6 +5,8 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import model.event.Event;
+import model.event.EventLog;
 
 // A musical instrument store that manages collections of available 
 // and sold instruments
@@ -45,6 +47,7 @@ public class Store {
 
         if (!alreadyExists) {
             instruments.add(instrument);
+            EventLog.getInstance().logEvent(new Event("Instrument added to store: " + instrument.getName()));
         }
     }
 
@@ -54,13 +57,10 @@ public class Store {
      * EFFECTS removes instrument from available list and adds to sold list if found
      */
     public boolean removeInstrument(String instrumentName) {
-        if (instrumentName == null) {
+        if (instrumentName == null || instrumentName.isEmpty()) {
             return false;
         }
-        if (instrumentName.isEmpty()) {
-            return false;
-        }
-
+        
         Instrument instrumentToRemove = null;
         for (Instrument instrument : instruments) {
             if (instrument.getName().equalsIgnoreCase(instrumentName)) {
@@ -75,6 +75,7 @@ public class Store {
             instruments.remove(instrumentToRemove);
             instrumentToRemove.setSold(true);
             soldInstruments.add(instrumentToRemove);
+            EventLog.getInstance().logEvent(new Event("Instrument sold: " + instrumentToRemove.getName()));
             return true;
         } else {
             return false;
@@ -102,6 +103,9 @@ public class Store {
             if (instrument.getName().equalsIgnoreCase(instrumentName)) {
                 if (!instrument.isSold()) {
                     instrument.applyDiscount(discountPercentage);
+                    EventLog.getInstance().logEvent(new Event("Discount applied to "
+                            +
+                            instrumentName + ": " + discountPercentage + "%"));
                     return true;
                 }
             }

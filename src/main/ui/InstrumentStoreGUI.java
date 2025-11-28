@@ -43,6 +43,7 @@ public class InstrumentStoreGUI extends JFrame {
         addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
+                printEventLog();
                 System.exit(0);
             }
         });
@@ -90,6 +91,19 @@ public class InstrumentStoreGUI extends JFrame {
         panel.add(bottomPanel, BorderLayout.SOUTH);
 
         return panel;
+    }
+
+    /*
+     * EFFECTS: prints all logged events to the console
+     */
+    private void printEventLog() {
+        System.out.println("\n=== Event Log ===");
+        model.event.EventLog eventLog = model.event.EventLog.getInstance();
+        for (model.event.Event event : eventLog) {
+            System.out.println(event);
+            System.out.println("---");
+        }
+        System.out.println("=== End of Event Log ===\n");
     }
 
     /*

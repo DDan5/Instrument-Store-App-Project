@@ -33,3 +33,21 @@ As a passionate guitar player, I love to visit and try out the new guitars in my
 ### Data Persistence
 - You can save the state of my application by clicking the "Save Store" button in the "File Operations" tab. This will save all your current inventory and sales data to a file.
 - You can reload the state of my application by clicking the "Load Store" button in the "File Operations" tab and selecting a previously saved store file.
+
+## Phase 4: Task 2
+=== Event Log ===
+---
+Thu Nov 27 15:43:51 PST 2025
+Instrument added to store: Fender
+---
+Thu Nov 27 15:44:06 PST 2025
+Instrument added to store: Yamaha
+---
+Thu Nov 27 15:44:20 PST 2025
+Discount applied to Fender: 30.0%
+---
+Thu Nov 27 15:44:30 PST 2025
+Instrument sold: Fender
+---
+=== End of Event Log ===
+---
