@@ -51,3 +51,8 @@ Instrument sold: Fender
 ---
 === End of Event Log ===
 ---
+
+## Phase 4: Task 3
+If I had more time to work on this project, I would refactor the responsibilities currently handled by the `Store` class and the various UI panels into a clearer separation between domain logic and presentation. Right now, some panels (such as `FileOperationsPanel`) know too much about how `Store` is persisted and reconstructed, which couples the UI to specific JSON details. I would introduce a dedicated application service or controller layer (for example, a `StoreManager` class) that exposes higher‑level operations like "add instrument", "sell instrument", "apply discount", "save" and "load". The UI would talk only to this service, while the service would coordinate between the `Store` and the persistence classes.
+
+In addition, many operations (adding, selling, discounting instruments, and computing statistics) are implemented twice in slightly different ways. By extracting these operations into shared methods in the `StoreManager` (or similar), I would reduce duplication and simplify future changes to the business rules without having to touch multiple UI layers.
